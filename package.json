@@ -15,7 +15,6 @@
     "start": "electron .",
     "capture": "node scripts/capture.mjs",
     "test": "node scripts/test.mjs",
-    "bridge": "node scripts/feishu-bridge.mjs",
     "typecheck": "tsc --noEmit",
     "dist": "node scripts/build.mjs && electron-builder --win"
   },

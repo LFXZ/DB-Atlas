@@ -122,40 +122,6 @@ $env:ELECTRON_BUILDER_BINARIES_MIRROR = "https://npmmirror.com/mirrors/electron-
    - 侧栏 **离线数据字典** 可导入 HTML 字典 ZIP；再次点击进入字典浏览视图，按模块查看表与字段中文名、类型、必填、枚举和引用关系。导入后表 / 字段会显示中文名与说明，缺失主键会自动补全标记，关联视图与 ER 图会展示字典 / 推断关系。
 4. AI 助手需先在 **设置 → AI 数据库助手** 中配置接口地址、模型与 API Key（默认示例为 DeepSeek）。
 
-## 飞书远程指挥 Trae
-
-不在电脑前时，可以通过飞书私聊机器人下发任务，由 Trae 自动执行并把结果回传。
-
-链路：飞书消息 → `scripts/feishu-bridge.mjs`（`lark-cli` 长连接）→ `bridge/tasks.json` 队列 → Trae 定时任务（每 10 分钟）执行 → 结果自动回发飞书。
-
-启用步骤：
-
-1. 确认 `lark-cli` 已登录且 bot 身份可用：`lark-cli auth status`（`bot.status` 为 `ready`），并预检事件订阅：`lark-cli event consume im.message.receive_v1 --as bot --dry-run`（三项前置条件均为 `ok`）。
-2. 启动桥接并保持窗口常驻，退出时用 `Ctrl + C`：
-
-```powershell
-npm run bridge
-```
-
-3. 在飞书中私聊机器人，直接发送任务内容（例如「检查项目类型错误并修复」）。
-4. Trae 中的定时任务「飞书指令队列执行」每 10 分钟读取一次队列并执行，单次最多处理 2 条。
-
-机器人指令：
-
-| 指令 | 说明 |
-| --- | --- |
-| 任意文字 | 作为任务入队 |
-| `/status` | 查看队列与任务状态 |
-| `/cancel <任务ID>` | 取消排队中的任务 |
-| `/help` | 显示帮助 |
-
-说明与限制：
-
-- 首个私聊机器人的账号会被自动绑定为唯一指令来源，之后忽略其他账号；需要更换时删除 `bridge/config.json` 后重启桥接。
-- `bridge/` 是运行时目录（任务队列、配置、日志），已加入 `.gitignore`。
-- 任务最长等待一个轮询周期（10 分钟）。`lark-cli` 同一应用只允许一条事件连接，桥接进程务必用 `Ctrl + C` 正常退出；异常强杀后需等待平台连接超时释放再重启。
-- 执行依赖 Trae 客户端保持运行；电脑休眠 / 关机期间任务会停留在队列中，恢复后继续。
-
 ## 支持的数据库与能力差异
 
 | 数据库 | 结构树 | 数据预览 | ER（外键） | SQL 执行 |

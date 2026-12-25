@@ -8,7 +8,6 @@ release/
 screenshots/
 .screenshots/
 .trae-html-share-packages/
-bridge/
 .env
 .env.*
 *.db
