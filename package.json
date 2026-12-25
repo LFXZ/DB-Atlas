@@ -1,0 +1,96 @@
+{
+  "name": "db-atlas",
+  "productName": "DB Atlas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI 驱动的数据库可视化探索工作台",
+  "author": "DB Atlas",
+  "main": "dist-electron/main.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "start": "electron .",
+    "capture": "node scripts/capture.mjs",
+    "test": "node scripts/test.mjs",
+    "bridge": "node scripts/feishu-bridge.mjs",
+    "typecheck": "tsc --noEmit",
+    "dist": "node scripts/build.mjs && electron-builder --win"
+  },
+  "dependencies": {
+    "@codemirror/lang-sql": "^6.8.0",
+    "@codemirror/theme-one-dark": "^6.1.2",
+    "@xyflow/react": "^12.3.6",
+    "codemirror": "^6.0.1",
+    "dagre": "^0.8.5",
+    "html-to-image": "^1.11.13",
+    "ioredis": "^5.4.2",
+    "lucide-react": "^0.468.0",
+    "mongodb": "^6.12.0",
+    "mssql": "^11.0.1",
+    "mysql2": "^3.11.5",
+    "node-stream-zip": "^1.17.0",
+    "oracledb": "^6.7.0",
+    "pg": "^8.13.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-markdown": "^9.0.1",
+    "remark-gfm": "^4.0.0",
+    "sql.js": "^1.12.0",
+    "zustand": "^4.5.5"
+  },
+  "optionalDependencies": {
+    "snowflake-sdk": "^2.0.0"
+  },
+  "devDependencies": {
+    "@types/dagre": "^0.7.52",
+    "@types/mssql": "^12.3.2",
+    "@types/node": "^22.10.2",
+    "@types/oracledb": "^26.0.1",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@types/sql.js": "^1.4.9",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.3.1",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  },
+  "build": {
+    "appId": "com.dbatlas.app",
+    "productName": "DB Atlas",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "node_modules/sql.js/dist/sql-wasm.wasm",
+      "node_modules/**/*.node"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        "nsis",
+        "portable",
+        "zip"
+      ],
+      "artifactName": "DB-Atlas-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "portable": {
+      "artifactName": "DB-Atlas-${version}-portable.${ext}"
+    }
+  }
+}

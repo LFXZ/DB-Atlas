@@ -1,0 +1,16 @@
+node_modules/
+dist/
+dist-electron/
+release/
+*.log
+.DS_Store
+.vite/
+screenshots/
+.screenshots/
+.trae-html-share-packages/
+bridge/
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
